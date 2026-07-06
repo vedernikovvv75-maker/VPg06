@@ -1,0 +1,35 @@
+# Pinecone
+PINECONE_API_KEY=your-pinecone-api-key
+PINECONE_INDEX_NAME=your-index-name
+
+# OpenAI / ProxyAPI
+OPENAI_API_KEY=your-proxyapi-key
+OPENAI_BASE_URL=https://api.proxyapi.ru/openai/v1
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+OPENAI_EMBEDDING_DIMENSION=512
+OPENAI_VISION_MODEL=gpt-4o-mini
+
+# Долговременная память: порог косинусного сходства (0.0–1.0)
+MEMORY_SIMILARITY_THRESHOLD=0.74
+MEMORY_ON_DUPLICATE=update
+
+# Telegram-бот
+TELEGRAM_BOT_TOKEN=your-telegram-bot-token
+OPENAI_CHAT_MODEL=gpt-4o-mini
+TELEGRAM_USE_POLLING=true
+TELEGRAM_CONNECT_TIMEOUT=45
+TELEGRAM_READ_TIMEOUT=120
+TELEGRAM_POLL_TIMEOUT=20
+TELEGRAM_POLL_LONG_TIMEOUT=20
+TELEGRAM_POLL_RESTART_DELAY=5
+LOG_LEVEL=INFO
+
+# Tor / прокси
+TELEGRAM_PROXY_URL=socks5h://127.0.0.1:9050
+TELEGRAM_AUTO_TOR=true
+
+DOG_IMAGE_API_URL=https://random.dog/woof.json
+
+# Погода для прогулок с собакой
+WEATHER_DEFAULT_CITY=Moscow
+# OPENWEATHER_API_KEY=your-openweather-api-key
