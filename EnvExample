@@ -24,12 +24,19 @@ TELEGRAM_POLL_LONG_TIMEOUT=20
 TELEGRAM_POLL_RESTART_DELAY=5
 LOG_LEVEL=INFO
 
-# Tor / прокси
+# Tor / прокси (нативный Tor Expert Bundle на Windows)
 TELEGRAM_PROXY_URL=socks5h://127.0.0.1:9050
 TELEGRAM_AUTO_TOR=true
+TELEGRAM_AUTO_START_TOR=true
+TOR_EXE_PATH=D:\Tor\tor\tor.exe
+TOR_CONFIG_PATH=D:\Tor\data\torrc
+TOR_LOG_PATH=D:\Tor\data\tor-notices.log
+TOR_STARTUP_TIMEOUT=180
 
+# Внешние API (random.dog, Wikimedia) — напрямую; прокси только если нужен обход:
+# EXTERNAL_API_PROXY=socks5h://127.0.0.1:9050
 DOG_IMAGE_API_URL=https://random.dog/woof.json
 
-# Погода для прогулок с собакой
+# Погода для прогулки с собакой
 WEATHER_DEFAULT_CITY=Moscow
 # OPENWEATHER_API_KEY=your-openweather-api-key

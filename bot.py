@@ -15,8 +15,6 @@ if str(ROOT_DIR) not in sys.path:
 
 from dotenv import load_dotenv
 
-load_dotenv(override=True)
-
 import telebot
 from telebot import types
 
@@ -27,7 +25,8 @@ from telegram_safe import (
     reply_text_safe,
     send_photo_bytes_safe,
 )
-from telegram_proxy import prepare_telegram_bot
+from telegram_proxy import prepare_telegram_bot, resolve_proxy_url
+from tor_launcher import start_tor_if_needed
 
 logging.basicConfig(
     level=os.getenv("LOG_LEVEL", "INFO"),
@@ -159,6 +158,9 @@ def handle_text(message: types.Message) -> None:
 
 
 def main() -> None:
+    load_dotenv(override=True)
+    proxy_url = resolve_proxy_url() or os.getenv("TELEGRAM_PROXY_URL", "").strip() or None
+    start_tor_if_needed(proxy_url)
     try:
         proxy = prepare_telegram_bot(bot)
         me = bot.get_me()
@@ -167,7 +169,8 @@ def main() -> None:
         print(
             "Не удалось подключиться к Telegram API.\n"
             "Быстрый старт:\n"
-            "  .\\scripts\\start-tor.ps1\n"
+            "  D:\\Tor\\start-tor.ps1 или .\\scripts\\start-tor.ps1\n"
+            "  TELEGRAM_AUTO_START_TOR=true и python bot.py\n"
             "  TELEGRAM_PROXY_URL=socks5h://127.0.0.1:9050\n"
             f"\nОшибка: {exc}",
             file=sys.stderr,

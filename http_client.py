@@ -7,7 +7,7 @@ import os
 import requests
 from dotenv import load_dotenv
 
-DEFAULT_USER_AGENT = "VPg05HaystackBot/1.0 (educational project)"
+DEFAULT_USER_AGENT = "VPg06HaystackBot/1.0 (educational project)"
 
 
 def normalize_proxy_url(proxy_url: str) -> str:
